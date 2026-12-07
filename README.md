@@ -35,9 +35,7 @@
 * **完整版（精细分流）**：https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Max.yaml  
 
 ### 2. 只需改一行就能跑
-把上面的 YAML 文件下载到本地后用文本编辑器打开，搜索 **`proxy-providers`**，找到 `我的节点` 下面的 `url: '机场的订阅地址'`，把引号里的文字替换成你自己的机场 Clash / Mihomo 订阅链接（如果有多个机场，照着格式往下复制一段就行），保存导入客户端即可。
 
-> 💡 **敲黑板**：别直接把仓库里的原始链接原封不动填进客户端当订阅拉——里面还没填你的机场地址呢，**一定要先改好 `proxy-providers` 里的订阅链接再用！**
 
 ## 我日常实测顺手的客户端
 * **macOS & Windows**：[Mihomo Party](https://github.com/pompurin404/mihomo-party)
@@ -49,10 +47,5 @@
 
 ---
 
-## 我用的机场
-**我用着好用不代表你用着也好用，如果想要入手的话，建议先买一个月体验一下。任何机场都有跑路的可能。**<br>
-> **「Nexitally」:** [佩奇家主站，一家全线中转线路的高端机场，延迟低速度快。](https://nxonearth.com/signupbyemail.aspx?MemberCode=0b532ff85dda43e595fb1ae17843ae6d20211110231626) <br>
 
-> **「肯の机」:** [三网优化高端直连机场，直连机场天花板，支持协议丰富。](https://kendeji.io/#/auth?invite=uuYIpWNi) <br>
 
-> **「TAG」:** [目前共有90+个国家地区节点，覆盖范围目前是机场里最广的。](482469.l49.net) <br>
