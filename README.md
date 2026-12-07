@@ -1,10 +1,9 @@
-<a href="https://ifdian.net/a/Rabbit-Spec"><img src="https://img.shields.io/badge/Support-爱发电-orange.svg?style=flat-square&logo=afdian" alt="Support on Afdian"></a> <a href="https://t.me/RabbitSpec"><img src="https://img.shields.io/badge/Telegram-我的频道-26A5E4.svg?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Channel"></a> <a href="https://space.bilibili.com/7135720"><img src="https://img.shields.io/badge/Bilibili-汤圆__Lyric-FB7299.svg?style=flat-square&logo=bilibili&logoColor=white" alt="Bilibili 汤圆_Lyric"></a>
 <h1 align="center">Clash 自用配置文件</h1>
 
 <h4 align="center">干净、省心、不靠在线订阅转换器的 Mihomo 自用配置</h4>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/img/1.PNG" width="700"></img>
+<img src="https://raw.githubusercontent.com/emby999/Clash/Master/img/1.PNG" width="700"></img>
 </p>
 
 > ⚠️ **先说前提**：这份配置专门针对 **[Mihomo 内核（原 Clash.Meta）](https://github.com/MetaCubeX/mihomo/tree/Alpha)** 编写，老旧原版 Clash 内核跑不起来，动手前建议先确保客户端用的是 Mihomo 核心。
@@ -20,15 +19,9 @@
 
 ---
 
-### 📢 Telegram 频道
 
-想第一时间获取 Clash 自用配置文件的更新通知，欢迎订阅频道。  
-👉 [点击加入 Telegram 频道](https://t.me/RabbitSpec)
 
-### ☕ 赞助与支持
 
-如果你觉得 **Rabbit-Spec** 的「Clash 自用配置文件」项目对你有帮助，欢迎请我喝杯咖啡。  
-👉 [点击前往爱发电支持我](https://ifdian.net/a/Rabbit-Spec)
 
 ---
 
@@ -37,10 +30,9 @@
 ### 1. 挑一个适合你的版本
 仓库里准备了两套现成模板，按自己平时的习惯二选一就行：
 
-* **迷你版（省心首选）**：https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Yaml/Clash_Mini.yaml  
+* **迷你版（省心首选）**：https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Mini.yaml  
   只保留 `Proxy`、`Apple`、`AIGC` 和 `GlobalMedia` 四个核心入口加上 5 个地区自动容灾组，装好基本不用再管。
-* **完整版（精细分流）**：https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Yaml/Clash_Max.yaml  
-  把 `YouTube`、`Netflix`、`Disney+`、`Spotify`、`TikTok`、`BiliBili`、`Telegram`、`Microsoft`、`Game` 全部拆成独立策略组，适合手里有多个地区节点、想单独指定流媒体出口的朋友。
+* **完整版（精细分流）**：https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Max.yaml  
 
 ### 2. 只需改一行就能跑
 把上面的 YAML 文件下载到本地后用文本编辑器打开，搜索 **`proxy-providers`**，找到 `我的节点` 下面的 `url: '机场的订阅地址'`，把引号里的文字替换成你自己的机场 Clash / Mihomo 订阅链接（如果有多个机场，照着格式往下复制一段就行），保存导入客户端即可。

@@ -1,7 +1,5 @@
-# 深巷有喵的「Clash_Mini」配置
 # 日期：2026-11-30
 # 版本：3.0.6
-# 配置作者：https://github.com/Rabbit-Spec
 # 适用版本：所有使用 Mihomo 内核的程序
 
 port: 7890
@@ -140,37 +138,37 @@ rule-providers:
 
   LAN:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/LAN.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/LAN.yaml'
     path: './RuleSet/LAN.yaml'
 
   AIGC:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/AIGC.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/AIGC.yaml'
     path: './RuleSet/AIGC.yaml'
 
   Apple:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/Apple.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Apple.yaml'
     path: './RuleSet/Apple.yaml'
 
   GlobalMedia:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/GlobalMedia.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/GlobalMedia.yaml'
     path: './RuleSet/GlobalMedia.yaml'
 
   Proxy:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/Proxy.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Proxy.yaml'
     path: './RuleSet/Proxy.yaml'
 
   China:
     <<: *Domain
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/China.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/China.yaml'
     path: './RuleSet/China.yaml'
 
   ChinaCIDR:
     <<: *IPCIDR
-    url: 'https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Rules/ChinaCIDR.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/ChinaCIDR.yaml'
     path: './RuleSet/ChinaCIDR.yaml'
 
 # 分流规则指向
