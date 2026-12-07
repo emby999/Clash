@@ -1,0 +1,118 @@
+name: Sync upstream
+
+permissions:
+  contents: write
+
+on:
+  schedule:
+    - cron: '0 20 * * 1'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Rabbit-Spec/Clash.git || true
+          git fetch upstream
+          git checkout Master
+          git merge upstream/Master -X theirs -m "Sync upstream $(date -u +%F)"
+      - name: Scrub branding and promos
+        run: |
+          python3 - <<'PYEOF'
+          import os, json
+          BANNED = ["Rabbit-Spec", "深巷有喵", "t.me", "telegram", "TG群", "交流群", "推广", "打赏", "赞助", "频道"]
+          OLD = "Rabbit-Spec/Clash"
+          NEW = "emby999/Clash"
+          SKIP_DIRS = {".git", ".github"}
+          TEXT_EXTS = {".list", ".conf", ".txt", ".md", ".js", ".plugin", ".sgmodule", ".yaml", ".yml", ".json", ".svg"}
+          def banned(line):
+              low = line.lower()
+              return any(b.lower() in low for b in BANNED)
+          def clean_json_text(s):
+              try:
+                  data = json.loads(s)
+              except Exception:
+                  return s.replace(OLD, NEW)
+              def clean(v):
+                  if isinstance(v, str):
+                      v = v.replace(OLD, NEW)
+                      for b in BANNED:
+                          v = v.replace(b, "")
+                      return v
+                  if isinstance(v, list):
+                      return [clean(x) for x in v]
+                  if isinstance(v, dict):
+                      return {k: clean(val) for k, val in v.items()}
+                  return v
+              return json.dumps(clean(data), ensure_ascii=False, indent=2) + "\n"
+          changed = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+              for fn in files:
+                  p = os.path.join(root, fn)
+                  ext = os.path.splitext(fn)[1].lower()
+                  if ext not in TEXT_EXTS:
+                      continue
+                  try:
+                      with open(p, encoding="utf-8") as f:
+                          content = f.read()
+                  except Exception:
+                      continue
+                  orig = content
+                  if fn == "FUNDING.yml":
+                      content = ""
+                  elif ext == ".json":
+                      content = clean_json_text(content)
+                  else:
+                      content = content.replace(OLD, NEW)
+                      lines = content.split("\n")
+                      out = []
+                      i = 0
+                      while i < len(lines):
+                          line = lines[i]
+                          s = line.lstrip()
+                          if s.startswith("/*"):
+                              j = i
+                              block = []
+                              while j < len(lines):
+                                  block.append(lines[j])
+                                  if "*/" in lines[j]:
+                                      break
+                                  j += 1
+                              if banned("\n".join(block)):
+                                  i = j + 1
+                                  continue
+                              out.extend(block)
+                              i = j + 1
+                              continue
+                          if ext == ".md":
+                              if banned(line):
+                                  i += 1
+                                  continue
+                          else:
+                              if (s.startswith("#") or s.startswith("//")) and banned(line):
+                                  i += 1
+                                  continue
+                          out.append(line)
+                          i += 1
+                      content = "\n".join(out)
+                  if content != orig:
+                      with open(p, "w", encoding="utf-8") as f:
+                          f.write(content)
+                      changed.append(p)
+          print(f"scrubbed {len(changed)} files")
+          for p in changed[:30]:
+              print(" ", p)
+          PYEOF
+      - name: Commit and push
+        run: |
+          git add -A
+          git diff --cached --quiet && echo "NO_CHANGES" || git commit -m "Sync upstream + scrub branding"
+          git push origin Master
