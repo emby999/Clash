@@ -32,9 +32,7 @@
 
 * **迷你版（省心首选）**：https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Mini.yaml  
   只保留 `Proxy`、`Apple`、`AIGC` 和 `GlobalMedia` 四个核心入口加上 5 个地区自动容灾组，装好基本不用再管。
-* **完整版（精细分流）**：https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Yaml/Clash_Max.yaml  
-  把 `YouTube`、`Netflix`、`Disney+`、`Spotify`、`TikTok`、`BiliBili`、`Telegram`、`Microsoft`、`Game` 全部拆成独立策略组，适合手里有多个地区节点、想单独指定流媒体出口的朋友。
-* **双机场版（主备容灾）**：https://raw.githubusercontent.com/Rabbit-Spec/Clash/Master/Yaml/Clash_Duo.yaml  
+* **完整版（精细分流）**：https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Max.yaml  
   分流策略组与完整版保持一致，专门针对双订阅场景拆出 `订阅 A` 和 `订阅 B` 并自动加上 `[A]` / `[B]` 前缀，默认优先走订阅 A，故障时自动回退到订阅 B。
 
 ### 2. 只需改一行就能跑
