@@ -6,9 +6,6 @@
 name: Auto-Clash-Rules
 
 on:
-  schedule:
-    # 每天 07:00 (UTC+8)
-    - cron: '7 * * * *'
   workflow_dispatch:
 
 permissions:
