@@ -1,6 +1,8 @@
-# REPO: https://github.com/emby999/Clash
-# UPDATED: 2026.12.14 08:17:38
-# TOTAL: 27320
+# NAME: 深巷有喵的「Proxy」规则
+# AUTHOR: Rabbit-Spec
+# REPO: https://github.com/Rabbit-Spec/Clash
+# UPDATED: 2026.12.15 08:07:36
+# TOTAL: 27323
 
 payload:
   # ======= 手动维护规则 ========
@@ -11,6 +13,7 @@ payload:
   - DOMAIN-SUFFIX,dbrand.com
   - DOMAIN-SUFFIX,home-assistant.io
   - DOMAIN-SUFFIX,betterdisplay.pro
+  # ======= Telegram（Sukka） ========
   - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
   - DOMAIN-SUFFIX,t.me
   - DOMAIN-SUFFIX,tx.me
@@ -2130,6 +2133,7 @@ payload:
   - DOMAIN-SUFFIX,alexanderstreet.com
   - DOMAIN-SUFFIX,alfa.me
   - DOMAIN-SUFFIX,alfabank.ru
+  - DOMAIN-SUFFIX,alfabank.sale
   - DOMAIN-SUFFIX,alfabank.st
   - DOMAIN-SUFFIX,alfadirect.ru
   - DOMAIN-SUFFIX,alfera.com.hk
@@ -22675,6 +22679,7 @@ payload:
   - DOMAIN-SUFFIX,t-ofp.ru
   - DOMAIN-SUFFIX,t-pulse.ru
   - DOMAIN-SUFFIX,t-splines.com
+  - DOMAIN-SUFFIX,t-static-wv.ru
   - DOMAIN-SUFFIX,t-static.ru
   - DOMAIN-SUFFIX,t-stekovka.ru
   - DOMAIN-SUFFIX,t-tech.dev
@@ -22785,6 +22790,7 @@ payload:
   - DOMAIN-SUFFIX,taylorfrancis.com
   - DOMAIN-SUFFIX,tb-esim.ru
   - DOMAIN-SUFFIX,tb.pro
+  - DOMAIN-SUFFIX,tb.ru
   - DOMAIN-SUFFIX,tbank-online.com
   - DOMAIN-SUFFIX,tbank.ru
   - DOMAIN-SUFFIX,tbcollege.org
