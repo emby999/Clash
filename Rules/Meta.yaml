@@ -1,6 +1,8 @@
-# REPO: https://github.com/emby999/Clash
-# UPDATED: 2026.12.22 11:39:36
-# TOTAL: 43
+# NAME: 深巷有喵的「Meta」规则
+# AUTHOR: Rabbit-Spec
+# REPO: https://github.com/Rabbit-Spec/Clash
+# UPDATED: 2026.12.23 08:07:55
+# TOTAL: 40
 
 payload:
   # ======= AMEKIN ========
@@ -33,7 +35,6 @@ payload:
   - DOMAIN-SUFFIX,whatsappbusiness.com
   - DOMAIN-SUFFIX,threads.com
   - DOMAIN-SUFFIX,threads.net
-  - DOMAIN-SUFFIX,meta.ai
   - DOMAIN-SUFFIX,meta.com
   - DOMAIN-SUFFIX,mapillary.com
   - DOMAIN-SUFFIX,getsupernatural.com
@@ -45,5 +46,3 @@ payload:
   - DOMAIN-SUFFIX,freebasics.com
   - DOMAIN-SUFFIX,freebasics.net
   - DOMAIN-SUFFIX,internet.org
-  - IP-ASN,32934,no-resolve
-  - IP-ASN,63293,no-resolve
